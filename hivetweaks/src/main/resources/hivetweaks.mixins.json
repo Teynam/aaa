@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.arthur.hivetweaks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BeehiveBlockEntityMixin",
+    "BeehiveBlockMixin",
+    "BlockStateBaseMixin",
+    "BeeMixin",
+    "ShearsDispenseItemBehaviorMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
