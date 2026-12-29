@@ -2,7 +2,6 @@ package com.arthur.canebamboo.mixin;
 
 import com.arthur.canebamboo.Columns;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -25,15 +24,12 @@ public abstract class BambooStalkBlockMixin {
         ci.cancel();
     }
 
-    /** Player placement: always a thick, leafless stalk, never a sapling, never above 7. */
+    /** Player placement: always a thick, leafless stalk, never a sapling. Stacking by hand has no limit. */
     @Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
     private void canebamboo$uniformPlacement(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
-        if (cir.getReturnValue() == null) {
-            return;
+        if (cir.getReturnValue() != null) {
+            cir.setReturnValue(Columns.bamboo());
         }
-        int below = Columns.count(context.getLevel(), context.getClickedPos(), Direction.DOWN,
-                Blocks.BAMBOO, Columns.BAMBOO_MAX);
-        cir.setReturnValue(below >= Columns.BAMBOO_MAX ? null : Columns.bamboo());
     }
 
     @Inject(method = "isValidBonemealTarget", at = @At("HEAD"), cancellable = true)

@@ -7,6 +7,7 @@
     "BambooFeatureMixin",
     "BambooSaplingBlockMixin",
     "BambooStalkBlockMixin",
+    "BlockColumnFeatureMixin",
     "SugarCaneBlockMixin"
   ],
   "injectors": { "defaultRequire": 1 }
