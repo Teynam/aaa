@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.arthur.canebamboo.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BambooFeatureMixin",
+    "BambooSaplingBlockMixin",
+    "BambooStalkBlockMixin",
+    "SugarCaneBlockMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
