@@ -10,6 +10,5 @@
 - Bamboo is always thick and leafless, never a sapling. It can be stacked above 7 by hand.
 - Generated bamboo is 1 to 7 tall.
 - Sugar cane does not generate beside ice or in places cold enough for water to freeze.
-- Sugar cane does not generate next to ice, or next to water that will freeze during generation.
 
 Columns that already exist keep their height. Install on both client and server.
