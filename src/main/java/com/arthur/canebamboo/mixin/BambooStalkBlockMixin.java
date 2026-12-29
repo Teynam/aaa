@@ -24,7 +24,7 @@ public abstract class BambooStalkBlockMixin {
         ci.cancel();
     }
 
-    /** Player placement: always a thick, leafless stalk, never a sapling. Stacking by hand has no limit. */
+    /** Player placement: always a thick, leafless stalk, never a sapling. No height limit by hand. */
     @Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
     private void canebamboo$uniformPlacement(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
         if (cir.getReturnValue() != null) {
