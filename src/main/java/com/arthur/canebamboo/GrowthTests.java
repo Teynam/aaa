@@ -9,6 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -28,6 +30,17 @@ public class GrowthTests {
             }
             helper.setBlock(water, Blocks.WATER);
         }
+        // Stand-in for another mod that grows cane through the bone meal event, ignoring any limit.
+        NeoForge.EVENT_BUS.addListener((BonemealEvent event) -> {
+            if (event.getState().is(Blocks.SUGAR_CANE)) {
+                BlockPos.MutableBlockPos top = event.getPos().mutable();
+                while (event.getLevel().getBlockState(top).is(Blocks.SUGAR_CANE)) {
+                    top.move(Direction.UP);
+                }
+                event.getLevel().setBlockAndUpdate(top, Blocks.SUGAR_CANE.defaultBlockState());
+                event.setSuccessful(true);
+            }
+        });
         check(helper, Blocks.SUGAR_CANE, 4);
     }
 
@@ -49,6 +62,8 @@ public class GrowthTests {
         }
         int height = Columns.count(helper.getLevel(), helper.absolutePos(base.below()), Direction.UP, block, 40);
         helper.assertTrue(height == expected, "height was " + height + ", expected " + expected);
+        int used = 64 - meal.getCount();
+        helper.assertTrue(used == expected - 1, "used " + used + " bone meal");
         helper.succeed();
     }
 }
